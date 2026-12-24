@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Quant jobs tracker</title>
+<meta name="claude:search" content="A job board of open roles at quant trading firms and hedge funds, read from the firms' own job feeds. Separate views list internships, graduate programs and student events. Search and filter by area and firm, see closed roles, and open the firm's page to apply. A plain, minimal list.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--soft:light-dark(#666,#999);--line:light-dark(#e5e5e5,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+main{max-width:960px;margin:auto;padding:32px max(4vw,16px) 48px}
+h1{font-size:20px;font-weight:600;margin:0}p{margin:0}.soft,footer,th{color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;margin:20px 0 12px;border-bottom:1px solid var(--line)}
+nav a{padding:10px 0;color:var(--soft);text-decoration:none;margin-bottom:-1px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+input,select,button{font:inherit;font-size:16px;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+input{flex:1 1 220px}select{flex:0 1 180px}button{cursor:pointer}button:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th{text-align:left;font-weight:400;font-size:13px;padding:6px 16px 6px 0;border-bottom:1px solid var(--line)}
+td{padding:10px 16px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th:last-child,td:last-child{padding-right:0;text-align:right;white-space:nowrap}td:first-child{width:46%}td:not(:first-child){color:var(--soft)}
+td a{color:inherit;text-decoration:none}td a:hover{text-decoration:underline;text-underline-offset:3px}td a:visited{color:var(--soft)}
+#more{margin-top:16px}[hidden]{display:none!important}footer{margin-top:40px;font-size:13px;max-width:70ch}
+.label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:640px){nav{gap:0 14px;font-size:14px}select{flex:1 1 30%}thead{display:none}tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}td,td:first-child{display:block;width:auto;border:0;padding:0}td:not(:first-child){display:inline;font-size:13px}td:last-child{white-space:normal}td:nth-child(n+3)::before{content:"· ";margin-left:4px}}
+</style></head><body><main>
+<h1>Quant jobs</h1>
+<p id="summary" class="soft">Loading…</p><p id="warn" hidden></p>
+<nav id="views" aria-label="Role type"></nav>
+<form id="filters">
+<label class="label" for="q">Search</label><input id="q" type="search" placeholder="Search title, firm or city" autocomplete="off">
+<label class="label" for="area">Area</label><select id="area"></select>
+<label class="label" for="firm">Firm</label><select id="firm"></select>
+<label class="label" for="state">Status</label><select id="state"><option value="open">Open</option><option value="closed">Closed</option></select>
+</form>
+<p id="count" class="soft" aria-live="polite"></p>
+<table><thead><tr><th>Role</th><th>Firm</th><th>Location</th><th id="when">Posted</th></tr></thead><tbody id="rows"></tbody></table>
+<button id="more" type="button">Show more</button>
+<footer>Read from each firm's public job feed. Not connected to any firm. Role type and area come from the firm's labels or are guessed from the title. Closed means the posting was removed, not that the role was filled.</footer>
+</main><script>
+{
+const $=id=>document.getElementById(id),CORE=['Quant research','Trading','Data and machine learning'],KEYS=['q','area','firm','state'],VIEWS=[['all','All',''],['internships','Internships','Internship'],['graduate','Graduate','Graduate'],['events','Events','Events and sign-ups']],PAGE=60;
+let jobs=[],shown=PAGE;
+const view=()=>VIEWS.find(v=>v[0]===location.hash.slice(1))||VIEWS[0];
+const day=t=>{if(!t)return 'No date';const d=new Date(t),o={day:'numeric',month:'short'};if(d.getFullYear()!==new Date().getFullYear())o.year='numeric';return d.toLocaleDateString('en-GB',o)};
+const options=(el,first,list)=>el.replaceChildren(...first.map(([v,t])=>new Option(t,v)),...list.map(x=>new Option(x,x)));
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function cell(text){const td=document.createElement('td');td.textContent=text;return td}
+function draw(){
+  const f=Object.fromEntries(KEYS.map(k=>[k,$(k).value])),words=plain(f.q).split(/\s+/).filter(Boolean),closed=f.state==='closed',level=view()[2];
+  try{localStorage.setItem('quant-jobs-filters',JSON.stringify(f))}catch{}
+  const date=j=>closed?j.closed:j.posted;
+  const hits=jobs.filter(j=>!!j.closed===closed&&(f.area==='core'?CORE.includes(j.area):!f.area||j.area===f.area)&&(!level||j.level===level)&&(!f.firm||j.firm===f.firm)&&words.every(w=>j.text.includes(w))).sort((a,b)=>(date(b)||'').localeCompare(date(a)||''));
+  $('when').textContent=closed?'Closed':'Posted';
+  $('count').textContent=hits.length?`${hits.length.toLocaleString('en-GB')} ${hits.length===1?'result':'results'}, newest first`:closed?'No closed roles match yet.':'No open roles match. Try fewer filters.';
+  $('rows').replaceChildren(...hits.slice(0,shown).map(j=>{
+    const tr=document.createElement('tr'),role=cell('');
+    if(closed)role.textContent=j.title;else{const a=document.createElement('a');a.href=j.url;a.target='_blank';a.rel='noopener';a.textContent=j.title;role.append(a)}
+    if(!level&&j.level!=='Experienced'){const s=document.createElement('span');s.className='soft';s.textContent=' '+(j.level==='Events and sign-ups'?'Event or sign-up':j.level);role.append(s)}
+    const due=j.deadline&&!closed?` (apply by ${day(j.deadline)})`:'';
+    tr.append(role,cell(j.firm),cell(j.location||'Not given'),cell(day(date(j))+due));return tr}));
+  $('more').hidden=hits.length<=shown;
+}
+async function start(){
+  const get=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw Error(r.status);return r.json()};
+  const [list,status]=await Promise.all([get('jobs.json'),get('status.json')]);
+  jobs=list.filter(j=>/^https:\/\//.test(j.url)).map(j=>({...j,text:plain([j.title,j.firm,j.location].join(' '))}));
+  const open=jobs.filter(j=>!j.closed),firms=Object.entries(status.firms),bad=firms.filter(([,s])=>!s.ok).map(([n])=>n);
+  $('summary').textContent=`${open.length.toLocaleString('en-GB')} open roles at ${firms.length} firms. Checked ${new Date(status.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZoneName:'short'})}.`;
+  const old=(Date.now()-new Date(status.updated))/36e5;
+  const notes=[];if(old>6)notes.push(`This data is ${old<48?Math.round(old)+' hours':Math.round(old/24)+' days'} old.`);if(bad.length)notes.push(`The last check failed for ${bad.join(', ')}, so those roles may be out of date.`);
+  $('warn').textContent=notes.join(' ');$('warn').hidden=!notes.length;
+  options($('area'),[['','All areas'],['core','Quant only']],[...new Set(jobs.map(j=>j.area))].sort());
+  options($('firm'),[['','All firms']],firms.map(([n])=>n).sort());
+  try{const f=JSON.parse(localStorage.getItem('quant-jobs-filters'))||{};for(const k of KEYS)if(k==='q'||[...$(k).options].some(o=>o.value===f[k]))$(k).value=f[k]??''}catch{}
+  $('views').innerHTML=VIEWS.map(([id,name,level])=>`<a href="#${id}">${name} ${open.filter(j=>!level||j.level===level).length.toLocaleString('en-GB')}</a>`).join('');
+  show();
+}
+function show(){
+  for(const a of $('views').children)a.getAttribute('href').slice(1)===view()[0]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  shown=PAGE;draw();
+}
+addEventListener('hashchange',show);
+$('filters').addEventListener('input',()=>{shown=PAGE;draw()});
+$('filters').addEventListener('submit',e=>e.preventDefault());
+$('more').addEventListener('click',()=>{shown+=PAGE;draw()});
+start().catch(()=>{$('summary').textContent='The job list could not be loaded. Reload the page to try again.'});
+}
+</script></body></html>

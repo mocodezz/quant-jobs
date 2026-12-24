@@ -1,0 +1,225 @@
+{
+ "updated": "2026-12-24T05:43:07Z",
+ "firms": {
+  "Akuna Capital": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "AlphaGrep": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "AQR": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Aquatic Capital": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Belvedere Trading": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Bridgewater": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Capstone": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Chicago Trading Company": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Da Vinci": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "DRW": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "DV Trading": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Eclipse Trading": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Engineers Gate": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Five Rings": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Flow Traders": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Garda Capital": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Geneva Trading": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "GSA Capital": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Headlands": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Hudson River Trading": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "IMC": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Jane Street": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Jump Trading": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Man Group": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Maven Securities": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Optiver": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "PDT Partners": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Point72": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Qube Research & Technologies": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Radix Trading": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Schonfeld": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Simplex Trading": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Squarepoint": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Tower Research": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "TransMarket Group": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Valkyrie Trading": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Vatic Labs": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Virtu": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Voleon": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Wintermute": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Winton": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "WorldQuant": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "Xantium": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  },
+  "XTX Markets": {
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-24T05:43:07Z"
+  }
+ }
+}
